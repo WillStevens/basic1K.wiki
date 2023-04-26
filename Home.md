@@ -12,8 +12,8 @@ Additionally, the following commands can be issued if not preceded by a line num
 
 RUN LIST NEW
 
-Arithmetic is signed 16-bit with no overflow detection. Operators are + - * /.
+Signed 16-bit integer arithmetic is supported, with no overflow detection. Operators are + - * /.
 
 Comparison operators are = <> < > <= >=.
 
-Program editing features are minimal - lines can be deleted by typing the line number by itself, and entering a line with a number that already exists in the program will overwrite the line.
+Program editing features are minimal - lines can be deleted by typing the line number by itself. Entering a line with a number that already exists in the program will overwrite the line.
