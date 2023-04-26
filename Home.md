@@ -16,4 +16,6 @@ Signed 16-bit integer arithmetic is supported, with no overflow detection. Opera
 
 Comparison operators are = <> < > <= >=.
 
+26 variables named A-Z are available.
+
 Program editing features are minimal - lines can be deleted by typing the line number by itself. Entering a line with a number that already exists in the program will overwrite the line.
