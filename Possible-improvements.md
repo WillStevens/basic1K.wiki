@@ -2,7 +2,7 @@
 
 ## Parsing during entry
 
-Currently BASIC 1K parses lines after they have been entered. This requires a 64 byte input buffer for storing the line prior to parsing. Instead, lines could be parsed as they are entered character-by-character, removing the need for an input buffer. Whether this can be done with <= code size than the current parser is not clear.
+Currently BASIC 1K parses lines after they have been entered. This requires a 64 byte input buffer for storing the line prior to parsing. Instead, lines could be parsed as they are entered character-by-character, removing the need for an input buffer. Whether this can be done without an increase in code size is not clear.
 
 ## Relocate operator stack
 
