@@ -7,4 +7,4 @@ Currently BASIC 1K parses lines after they have been entered. This requires a 64
 ## Relocate operator stack
 
 If the operator stack were placed after PROG_PARSE_PTR then it would not have any size
-limit other than that imposed by available ram, whereas at the moment it must not exceed 64 bytes (space shared with the input buffer).
+limit other than that imposed by available RAM, whereas at the moment it must not exceed 64 bytes (space shared with the input buffer).
