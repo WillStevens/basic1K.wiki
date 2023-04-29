@@ -1,4 +1,4 @@
-This page explains the techniques that I used for fitting the program into 1K.
+This page explains the techniques that I used to fit the program into 1K.
 
 ## Token lookup
 
@@ -13,6 +13,10 @@ Operator precedence depends on defining an order for operators. This order is de
 The 8080 has 8 single byte RST instructions that call 8 8-byte subroutines in the first 64 bytes of the memory space. By placing frequently used subroutines in this area, 2 bytes can be saved per subroutine call.
 
 ## Sharing fragments of code
+
+Whenever two sections of code have more than a few bytes of code in common, the common section is either put into a subroutine, or if the part in common is at the end, one section of code jumps to the end of another.
+
+Sometimes code can be arranged so that execution falls through from one section to another, avoiding a jump. 
 
 ## Skipping code using MVI and LXI
 
