@@ -16,7 +16,7 @@ The 8080 has 8 single byte RST instructions that call 8 8-byte subroutines in th
 
 ## Skipping code using MVI and LXI
 
-Jumping over one byte of code can be done using MVI, CPI or any other instruction that fetches a second byte, provided that the instruction will execute harmlessly without interfering with the program. Similarly LXI can be used to skip 2 bytes. In one place I have used LXI to skip a 3-byte jump by making sure that the low byte of the jump address corresponds to a harmless instruction. This is difficult to guarantee, but can be done practically if the jump target is set to a fixed address at the start or end of memory space so that it doesn’t move around during development, and if care is taken if it ever needs to be moved. Usually there are quite a few harmless instructions to choose from. This technique is used for OutputString at address 3F7. F7 is the opcode for RST 6, which is the NegateDE subroutine. Since DE is not used by any callers of OutputString it is harmless.
+Jumping over one byte of code can be done using MVI, CPI or any other instruction that fetches a second byte, provided that the instruction will execute harmlessly without interfering with the program. Similarly LXI can be used to skip 2 bytes.
 
 ## Compare and jump to same page
 
