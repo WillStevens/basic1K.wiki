@@ -18,6 +18,8 @@ The 8080 has 8 single byte RST instructions that call 8 8-byte subroutines in th
 
 Jumping over one byte of code can be done using MVI, CPI or any other instruction that fetches a second byte, provided that the instruction will execute harmlessly without interfering with the program. Similarly LXI can be used to skip 2 bytes.
 
+Sometimes 3 byte instructions can be skipped using LXI if the last byte of the instruction is a harmless opcode. For example, jumps to page zero have 0 as the last byte of the instruction, and this is the opcode for NOP.
+
 ## Compare and jump to same page
 
 Subroutines can access constant parameters that follow the subroutine call using XTHL to get the address immediately after the call instruction. This is used by the CompareJump subroutine to fetch a constant value to compare A with, and a single byte in-page address to jump to if equal. This subroutine is placed at an RST location, so a 3-byte sequence can be used in place of the 5-byte CPI JZ combination.
