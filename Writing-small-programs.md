@@ -32,7 +32,7 @@ Subroutines can access constant parameters that follow the subroutine call using
 
 ## Error codes
 
-When BASIC 1K encounters an error it calls then “Error” subroutine, which displays a two character code starting with E. The second character (A-P) is based on the lowest nibble address of the caller. The meaning of each error code is therefore not known until after coding is complete for a release. Error codes may overlap - if this is a problem then there are a couple of remedies - shuffle code around to avoid the clash, or replace a call to error with a jump, so that what’s on the stack (used for the error code) will change.
+When BASIC 1K encounters an error it calls the “Error” subroutine, which displays a two character code starting with E. The second character (A-P) is based on the lowest nibble of the calling address. The meaning of each error code is therefore not known until after coding is complete for a release. Error codes may overlap - if this is a problem then there are a couple of remedies - shuffle code around to avoid the clash, or replace a call to error with a jump, so that what’s on the stack (used for the error code) will change.
 
 ## Deleting and inserting lines
 
