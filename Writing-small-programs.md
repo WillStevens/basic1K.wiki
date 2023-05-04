@@ -29,3 +29,7 @@ Sometimes 3 byte instructions can be skipped using LXI if the last byte of the i
 ## Compare and jump to same page
 
 Subroutines can access constant parameters that follow the subroutine call using XTHL to get the address immediately after the call instruction. This is used by the CompareJump subroutine to fetch a constant value to compare A with, and a single byte in-page address to jump to if equal. This subroutine is placed at an RST location, so a 3-byte sequence can be used in place of the 5-byte CPI JZ combination.
+
+## Error codes
+
+When BASIC 1K encounters an error it calls then “Error” subroutine, which displays a two character code starting with E. The second character (A-P) is based on the lowest nibble address of the caller. The meaning of each error code is therefore not known until after coding is complete. Error codes may overlap - if this is a problem then there are a couple of remedies - shuffle code around to avoid the clash, or replace calls to error with jumps, so that what’s on the stack (used for the error code) will be different.
