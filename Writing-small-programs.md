@@ -32,4 +32,8 @@ Subroutines can access constant parameters that follow the subroutine call using
 
 ## Error codes
 
-When BASIC 1K encounters an error it calls then “Error” subroutine, which displays a two character code starting with E. The second character (A-P) is based on the lowest nibble address of the caller. The meaning of each error code is therefore not known until after coding is complete. Error codes may overlap - if this is a problem then there are a couple of remedies - shuffle code around to avoid the clash, or replace calls to error with jumps, so that what’s on the stack (used for the error code) will be different.
+When BASIC 1K encounters an error it calls then “Error” subroutine, which displays a two character code starting with E. The second character (A-P) is based on the lowest nibble address of the caller. The meaning of each error code is therefore not known until after coding is complete for a release. Error codes may overlap - if this is a problem then there are a couple of remedies - shuffle code around to avoid the clash, or replace a call to error with a jump, so that what’s on the stack (used for the error code) will change.
+
+## Deleting and inserting lines
+
+A memory rotate subroutine (MemoryRotate) is used for both of these operations: this subroutine permutes the contents of a block of memory by rotating it by k bytes, so it can be used to shift memory down for deletion, or rotate a new line into the right location between 2 other lines. This subroutine is 39 bytes long. Set up is required for deletion (28 bytes) and insertion (32 bytes).
