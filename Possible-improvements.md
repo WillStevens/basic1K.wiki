@@ -8,3 +8,7 @@ Currently BASIC 1K parses lines after they have been entered. This requires a 64
 
 If the operator stack were placed after PROG_PARSE_PTR then it would not have any size
 limit other than that imposed by available RAM, whereas at the moment it must not exceed 64 bytes (space shared with the input buffer).
+
+## Syntax checking at entry
+
+Currently syntax checking happens during execution, which reduces performance a little. If this were done immediately after a line was entered, it would speed up execution, but might take up more code space.
