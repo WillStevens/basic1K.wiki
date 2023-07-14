@@ -19,12 +19,11 @@ Bottom of RAM going upwards:
 
 Top of RAM going downwards:
 
-* 7C0-7FF : 64 byte input buffer
-* 7C0-7FF : Doubles up as operator stack during expression evaluation
+* 7F8-7FF : 8 byte input buffer
 
-SP is set to 7C0, so the stack grows beneath that. In addition to being used by the BASIC 1K interpreter as it runs, the stack is also used for storing operands during expression evaluation.
+SP is set to 7F8, so the stack grows beneath that. In addition to being used by the BASIC 1K interpreter as it runs, the stack is also used for storing operands during expression evaluation.
 
-So in a system with 1K of RAM, about 900 bytes are available for storing the BASIC program.
+So in a system with 1K of RAM, about 940 bytes are available for storing the BASIC program.
 
 ## Parsing and program storage
 
