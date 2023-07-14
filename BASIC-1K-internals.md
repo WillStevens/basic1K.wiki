@@ -19,7 +19,7 @@ Bottom of RAM going upwards:
 
 Top of RAM going downwards:
 
-* 7F8-7FF : 8 byte input buffer
+* 7F8-7FF : 8 byte input buffer, used by INPUT statement.
 
 SP is set to 7F8, so the stack grows beneath that. In addition to being used by the BASIC 1K interpreter as it runs, the stack is also used for storing operands during expression evaluation.
 
