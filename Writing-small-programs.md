@@ -36,4 +36,4 @@ When BASIC 1K encounters an error it calls the “Error” subroutine, which dis
 
 ## Deleting and inserting lines
 
-A memory rotate subroutine (MemoryRotate) is used for both of these operations: this subroutine permutes the contents of a block of memory by rotating it by k bytes, so it can be used to shift memory down for deletion, or rotate a new line into the right location between 2 other lines. This subroutine is 39 bytes long. Set up is required for deletion (28 bytes) and insertion (32 bytes).
+A memory rotate subroutine (MemoryRotate) is used for both of these operations: this subroutine permutes the contents of a block of memory by rotating it by k bytes, so it can be used to shift memory down for deletion, or rotate a new line into the right location between 2 other lines. This subroutine is 27 bytes long. Set up is required for deletion (25 bytes) and insertion (21 bytes).
