@@ -10,11 +10,12 @@ RAM layout is as follows:
 
 Bottom of RAM going upwards:
 
-* 400-433 : Variables A-Z 52 bytes
-* 434-435 : End-of-program pointer (PROG_PTR)
-* 436-437 : End-of-parse area pointer (PROG_PARSE_PTR)
-
-* 438- : Program storage area. PROG_BASE=438, and the program is stored between PROG_BASE and PROG_PTR. When the input buffer is parsed, the result of parsing is appended to the program, and stored between PROG_PTR and PROG_PARSE_PTR. To incorporate the newly parsed line into the program, PROG_PTR is set to PROG_PARSE_PTR. (Out-of-order line number entry is allowed, how this is handled is described later).
+* 400-401 : End-of-program pointer (PROG_PTR)
+* 402-435: Variables A-Z 52 bytes
+* 436-43B: Unused space, may be used for system variables in future
+* 43C-43E: End-of-parse area pointer (PROG_PARSE_PTR)
+* 43E-43F: Random Number Generator state
+* 440- : Program storage area. PROG_BASE=438, and the program is stored between PROG_BASE and PROG_PTR. When input is parsed, the result of parsing is appended to the program, and stored between PROG_PTR and PROG_PARSE_PTR. To incorporate the newly parsed line into the program, PROG_PTR is set to PROG_PARSE_PTR. (Out-of-order line number entry is allowed, how this is handled is described later).
 
 Top of RAM going downwards:
 
