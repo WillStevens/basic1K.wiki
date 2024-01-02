@@ -16,7 +16,7 @@ Signed 16-bit integer arithmetic is supported, with no overflow detection. Opera
 
 Comparison operators are = <> < > <= >=.
 
-26 variables named A-Z are available. A single array called @ is available. Two system variables are available in ^ (address of start of array) and _ (current stage of Random Number Generator).
+26 variables named A-Z are available. A single array called @ is available. Two system variables are available in ^ (address of start of array) and _ (current state of Random Number Generator).
 
 Three functions are available: ABS, USR and RND.
 
