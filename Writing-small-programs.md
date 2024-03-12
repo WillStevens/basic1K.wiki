@@ -18,7 +18,7 @@ Whenever two sections of code have more than a few bytes of code in common, the 
 
 Sometimes code can be arranged so that execution falls through from one section to another, avoiding a jump. 
 
-One section of code that relies heavily on this is the operator subroutines - all 8 of the arithmetic and comparison operators except for * and / fit in just 21 bytes plus two 8-byte subroutines that these operators share with several other sections of code.
+One section of code that relies heavily on this is the operator subroutines - all 8 of the arithmetic and comparison operators except for * and / fit in just 29 bytes plus two 8-byte subroutines that these operators share with several other sections of code.
 
 ## Skipping code using MVI and LXI
 
