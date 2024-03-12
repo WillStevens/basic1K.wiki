@@ -1,10 +1,10 @@
 # Implementation details
 
-This page describes the memory layout used by the BASIC 1K interpreter, and outlines how the interpreter operates.
+This page describes the memory layout used by the 1K Tiny BASIC interpreter, and outlines how the interpreter operates.
 
 ## Memory layout
 
-BASIC 1K resides in the lower 1K of the 8080s 64K address space, and assumes that 1K of RAM is available immediately above this.
+1K Tiny BASIC resides in the lower 1K of the 8080s 64K address space, and assumes that 1K of RAM is available immediately above this. (This can be changed up to a maximum of 63K).
 
 RAM layout is as follows:
 
@@ -21,7 +21,7 @@ Top of RAM going downwards:
 
 * 7F8-7FF : 8 byte input buffer, used by INPUT statement.
 
-SP is set to 7F8, so the stack grows beneath that. In addition to being used by the BASIC 1K interpreter as it runs, the stack is also used for storing operands during expression evaluation.
+SP is set to 7F8, so the stack grows beneath that. In addition to being used by the BASIC interpreter as it runs, the stack is also used for storing operands during expression evaluation, and by FOR/NEXT and GOSUB/RETURN statements.
 
 So in a system with 1K of RAM, about 940 bytes are available for storing the BASIC program.
 
