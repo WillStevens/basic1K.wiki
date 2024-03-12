@@ -4,9 +4,15 @@ This page explains the techniques that I used to fit the program into 1K.
 
 TokenList is a data structure used to lookup strings (keywords and operators) and return a single byte token value associated with the string. In ASCII bit 7 is unused, so this is used to mark the end of the string. The single byte token associated with a string immediately precedes the string in TokenList to make it easy to lookup the token string when LIST runs. The token value is the low byte of the address of the subroutine that implements the command or operator.
 
-## Order of subroutines
+## Information contained in addresses of subroutines
 
-Operator precedence depends on defining an order for operators. This order is defined by placing the operator subroutines in that order, so that token values can be used for operator precedence.
+In 1K Tiny BASIC information contained in the address of a subroutine is treated like a resource to be exploited. These means that there are constraints on the addresses and lengths of some subroutines.
+
+Operator precedence depends on defining an order for operators. This order is defined by placing the operator subroutines in that order, so that token values can be used for operator precedence. This requires that no operators have equal precedence, but because we want * and / to have equal precedence, the is a special rule that checks for * and treats it as equal precedence to /
+
+Testing whether a token is a statement, function or operator depends on the address of the token subroutine. Statements have lower token values than functions or operators. Operators have higher token values than statements or functions.
+
+During tokenisation, the subroutine that handles the double quote character has its lowest bit different from all other character handling subroutines. This means that when parsing a string, the end of the string can be detected without any additional work over and above detecting whether the next character is in a different class, which is done using XOR (if it is in a different class and bit 0 is set, it must be the end of the string).
 
 ## Using RST for subroutines
 
