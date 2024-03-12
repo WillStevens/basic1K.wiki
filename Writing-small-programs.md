@@ -8,7 +8,7 @@ TokenList is a data structure used to lookup strings (keywords and operators) an
 
 In 1K Tiny BASIC information contained in the address of a subroutine is treated like a resource to be exploited. These means that there are constraints on the addresses and lengths of some subroutines.
 
-Operator precedence depends on defining an order for operators. This order is defined by placing the operator subroutines in that order, so that token values can be used for operator precedence. This requires that no operators have equal precedence, but because we want * and / to have equal precedence, the is a special rule that checks for * and treats it as equal precedence to /
+Operator precedence depends on defining an order for operators. This order is defined by placing the operator subroutines in that order, so that token values can be used for operator precedence. This requires that no operators have equal precedence, but because we want * and / to have equal precedence, there is a special rule that checks for * and treats it as equal precedence to /
 
 Testing whether a token is a statement, function or operator depends on the address of the token subroutine. Statements have lower token values than functions or operators. Operators have higher token values than statements or functions.
 
