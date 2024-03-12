@@ -23,7 +23,7 @@ Top of RAM going downwards:
 
 SP is set to 7F8, so the stack grows beneath that. In addition to being used by the BASIC interpreter as it runs, the stack is also used for storing operands during expression evaluation, and by FOR/NEXT and GOSUB/RETURN statements.
 
-So in a system with 1K of RAM, about 940 bytes are available for storing the BASIC program.
+So in a system with 1K of RAM, about 900 bytes are available for storing the BASIC program.
 
 ## Parsing and program storage
 
